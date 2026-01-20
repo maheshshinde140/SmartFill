@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Auto Fill Settings</title>
+  <link rel="stylesheet" href="options.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="../icons/icon128.png" alt="SmartFill">
+        <h2>SmartFill</h2>
+      </div>
+
+      <div class="sidebar-header">
+        <h3>Profiles</h3>
+        <button id="addProfileBtn" class="btn-icon-small" title="Add New Profile">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav id="profileList" class="profile-list">
+        <!-- Profile items injected here via JS -->
+      </nav>
+
+      <div class="security-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>AES-256 Encrypted</span>
+      </div>
+      <div class="footer-info">
+        <p>Powered by <strong>HarIT Tech Solution</strong></p>
+        <p style="font-size: 0.7rem; margin-top: 4px;">Nagpur, IN • Est. 2024</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <div class="header-left">
+          <h1 id="currentProfileName">My Profile</h1>
+          <button id="editProfileNameBtn" class="edit-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+          <button id="deleteProfileBtn" class="delete-btn" title="Delete Profile">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="saveStatus" class="status-badge hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Saved Locally
+        </div>
+      </header>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-personal">Personal</button>
+        <button class="tab-btn" data-tab="tab-contact">Contact</button>
+        <button class="tab-btn" data-tab="tab-address">Address</button>
+        <button class="tab-btn" data-tab="tab-education">Education</button>
+        <button class="tab-btn" data-tab="tab-work">Work</button>
+        <button class="tab-btn" data-tab="tab-other">Other</button>
+      </div>
+
+      <form id="settingsForm">
+
+        <!-- Tab 1: Personal -->
+        <div class="tab-content active" id="tab-personal">
+          <div class="card">
+            <div class="card-header">
+              <h3>Basic Details</h3>
+            </div>
+            <div class="card-body grid-2">
+              <div class="form-group"><label>Full Name</label><input type="text" name="fullName"
+                  placeholder="Full Name"></div>
+              <div class="form-group"><label>First Name</label><input type="text" name="firstName"></div>
+              <div class="form-group"><label>Middle Name</label><input type="text" name="middleName"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" name="lastName"></div>
+              <div class="form-group"><label>Father's Name</label><input type="text" name="fatherName"></div>
+              <div class="form-group"><label>Mother's Name</label><input type="text" name="motherName"></div>
+              <div class="form-group"><label>Date of Birth</label><input type="date" name="dob"></div>
+              <div class="form-group"><label>Age</label><input type="number" name="age"></div>
+              <div class="form-group"><label>Gender</label>
+                <select name="gender">
+                  <option value="">Select</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Marital Status</label>
+                <select name="maritalStatus">
+                  <option value="">Select</option>
+                  <option value="Single">Single</option>
+                  <option value="Married">Married</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Nationality</label><input type="text" name="nationality" value="Indian">
+              </div>
+              <div class="form-group"><label>Birth Place</label><input type="text" name="birthPlace"></div>
+              <div class="form-group"><label>Religion</label><input type="text" name="religion"></div>
+              <div class="form-group"><label>Category</label>
+                <select name="category">
+                  <option value="">Select</option>
+                  <option value="General">General</option>
+                  <option value="OBC">OBC</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                  <option value="EWS">EWS</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Physically Handicapped</label>
+                <select name="handicapped">
+                  <option value="">Select</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="card secure-card">
+            <div class="card-header">
+              <h3>Identity Documents</h3>
+            </div>
+            <div class="card-body grid-2">
+              <div class="form-group"><label>Aadhaar Number</label><input type="password" name="aadhaar"></div>
+              <div class="form-group"><label>PAN Number</label><input type="password" name="pan"></div>
+              <div class="form-group"><label>Passport Number</label><input type="text" name="passport"></div>
+              <div class="form-group"><label>Voter ID</label><input type="text" name="voterId"></div>
+              <div class="form-group"><label>Driving License</label><input type="text" name="drivingLicense"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Contact -->
+        <div class="tab-content" id="tab-contact">
+          <div class="card">
+            <div class="card-header">
+              <h3>Contact Details</h3>
+            </div>
+            <div class="card-body grid-2">
+              <div class="form-group"><label>Email</label><input type="email" name="email"></div>
+              <div class="form-group"><label>Alternate Email</label><input type="email" name="altEmail"></div>
+              <div class="form-group"><label>Mobile</label><input type="tel" name="mobile"></div>
+              <div class="form-group"><label>Alternate Mobile</label><input type="tel" name="altMobile"></div>
+              <div class="form-group"><label>WhatsApp</label><input type="tel" name="whatsapp"></div>
+              <div class="form-group"><label>Landline</label><input type="tel" name="landline"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Address -->
+        <div class="tab-content" id="tab-address">
+          <div class="card">
+            <div class="card-header">
+              <h3>Present Address</h3>
+            </div>
+            <div class="card-body grid-2">
+              <div class="form-group full-width"><label>Address Line</label><input type="text" name="address"></div>
+              <div class="form-group"><label>House No</label><input type="text" name="houseNo"></div>
+              <div class="form-group"><label>City</label><input type="text" name="city"></div>
+              <div class="form-group"><label>State</label><input type="text" name="state"></div>
+              <div class="form-group"><label>District</label><input type="text" name="district"></div>
+              <div class="form-group"><label>Pincode</label><input type="text" name="pincode"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Education -->
+        <div class="tab-content" id="tab-education">
+          <div class="card">
+            <div class="card-header">
+              <h3>Class 10 (SSC)</h3>
+            </div>
+            <div class="card-body grid-3">
+              <div class="form-group"><label>Board</label><input type="text" name="board10"></div>
+              <div class="form-group"><label>School</label><input type="text" name="school10"></div>
+              <div class="form-group"><label>Year</label><input type="text" name="year10"></div>
+              <div class="form-group"><label>Marks</label><input type="text" name="marks10"></div>
+              <div class="form-group"><label>%</label><input type="text" name="percent10"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Class 12 (HSC)</h3>
+            </div>
+            <div class="card-body grid-3">
+              <div class="form-group"><label>Board</label><input type="text" name="board12"></div>
+              <div class="form-group"><label>Stream</label><input type="text" name="stream12"></div>
+              <div class="form-group"><label>Year</label><input type="text" name="year12"></div>
+              <div class="form-group"><label>Marks</label><input type="text" name="marks12"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Graduation</h3>
+            </div>
+            <div class="card-body grid-3">
+              <div class="form-group"><label>Degree Name</label><input type="text" name="degreeName"></div>
+              <div class="form-group"><label>University</label><input type="text" name="university"></div>
+              <div class="form-group"><label>College</label><input type="text" name="college"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Work -->
+        <div class="tab-content" id="tab-work">
+          <div class="card">
+            <div class="card-header">
+              <h3>Experience</h3>
+            </div>
+            <div class="card-body grid-2">
+              <div class="form-group"><label>Organization</label><input type="text" name="organization"></div>
+              <div class="form-group"><label>Designation</label><input type="text" name="designation"></div>
+              <div class="form-group"><label>Salary (CTC)</label><input type="text" name="salary"></div>
+              <div class="form-group"><label>Total Experience</label><input type="text" name="totalExp"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Other -->
+        <div class="tab-content" id="tab-other">
+          <div class="card">
+            <div class="card-header">
+              <h3>Bank Details</h3>
+            </div>
+            <div class="card-body grid-2">
+              <div class="form-group"><label>Bank Name</label><input type="text" name="bankName"></div>
+              <div class="form-group"><label>Account No</label><input type="text" name="accountNo"></div>
+              <div class="form-group"><label>IFSC Code</label><input type="text" name="ifsc"></div>
+              <div class="form-group"><label>Holder Name</label><input type="text" name="accountHolder"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Preferences</h3>
+            </div>
+            <div class="card-body grid-2">
+              <div class="form-group"><label>Exam City 1</label><input type="text" name="examCity1"></div>
+              <div class="form-group"><label>Exam City 2</label><input type="text" name="examCity2"></div>
+              <div class="form-group"><label>Blood Group</label><input type="text" name="bloodGroup"></div>
+              <div class="form-group"><label>Identification Mark</label><input type="text" name="identificationMark">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-actions">
+          <button type="submit" class="btn-primary">
+            Save Securely
+          </button>
+        </div>
+
+      </form>
+    </main>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+
+</html>
